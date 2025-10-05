@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Transfer (Ship) Item Between Stores</h2>
+
+  <form method="get" action="{{ url_for('transfer') }}" class="inline-form">
+    <label>Select source store to view items:</label>
+    <select name="from_store" onchange="this.form.submit()">
+      <option value="">-- choose --</option>
+      {% for s in stores %}
+        <option value="{{ s.id }}" {% if from_store_id and from_store_id|int == s.id %}selected{% endif %}>{{ s.name }}</option>
+      {% endfor %}
+    </select>
+    <noscript><button type="submit">Load</button></noscript>
+  </form>
+
+  <hr>
+
+  <form method="post" action="{{ url_for('transfer') }}">
+    <label>Source Item (from selected store)</label>
+    <select name="item_id" required>
+      {% if items_in_from %}
+        {% for it in items_in_from %}
+          <option value="{{ it.id }}">{{ it.item_name }} (Qty: {{ it.quantity }})</option>
+        {% endfor %}
+      {% else %}
+        <option value="">Select a source store first</option>
+      {% endif %}
+    </select>
+
+    <label>To Store</label>
+    <select name="to_store_id" required>
+      {% for s in stores %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+    </select>
+
+    <label>Quantity to transfer</label>
+    <input type="number" name="quantity" required min="1" value="1">
+
+    <button class="primary" type="submit">Transfer</button>
+  </form>
+
+</div>
+{% endblock %}

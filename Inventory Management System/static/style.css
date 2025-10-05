@@ -1,0 +1,154 @@
+/* ----------------- General ----------------- */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f2f6fc;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, #004aad, #007bff);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 0 0 10px 10px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Logo inside header */
+header .logo {
+  height: 50px;           /* Adjust size */
+  margin-right: 15px;     /* Space between logo and text */
+}
+
+
+.container {
+  width: 90%;
+  margin: 30px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+input, select {
+  padding: 10px;
+  margin: 6px 0;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* ----------------- Buttons ----------------- */
+button, .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 5px 5px 5px 0;
+  background-color: #007bff; /* Blue button */
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover, .btn:hover {
+  background-color: #0056b3;
+  text-decoration: none;
+}
+
+.btn-small {
+  padding: 5px 12px;
+  font-size: 14px;
+}
+
+/* ----------------- Table ----------------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  text-align: center;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.low-stock {
+  background-color: #ffcccc;
+  color: #b30000;
+}
+
+.stock-high { color: green; font-weight: bold; }
+.stock-medium { color: orange; font-weight: bold; }
+.stock-low { color: red; font-weight: bold; }
+
+/* ----------------- Summary ----------------- */
+.summary-box {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  background: #007bff;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* ----------------- Flash Messages ----------------- */
+.flash {
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+}
+
+
+/* ----------------- Forms ----------------- */
+form {
+    max-width: 400px; /* makes form not too wide */
+    margin: 0 auto; /* centers form horizontally */
+    padding: 20px;
+    background: #f8f9fa; /* light gray background */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+form input, form select {
+    width: 100%; /* input fields fill form width */
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+form button {
+    width: 100%; /* button fills form width */
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+form p {
+    text-align: center;
+    margin-top: 10px;
+}
+
+form p a {
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.flash-success { background-color: #d4edda; color: #155724; }
+.flash-danger { background-color: #f8d7da; color: #721c24; }

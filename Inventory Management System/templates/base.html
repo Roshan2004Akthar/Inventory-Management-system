@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Favicon / Logo in Browser Tab -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+</head>
+
+<body>
+    <header>
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+    Inventory Management System
+</header>
+
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if session.get('user') %}
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <span>Welcome, {{ session['user'] }}</span>
+            <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+        </div>
+        {% endif %}
+
+        <!-- ONLY ONE BLOCK CONTENT IN BASE -->
+        {% block content %}{% endblock %} 
+    </div>
+</body>
+</html>

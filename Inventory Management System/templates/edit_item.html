@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card center-card">
+  <h2>Edit Item</h2>
+  <form method="POST">
+    <label>Store</label>
+    <select name="store_id" required>
+      {% for s in stores %}
+        <option value="{{ s.id }}" {% if s.id == item.store_id %}selected{% endif %}>{{ s.name }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Item name</label>
+    <input name="item_name" value="{{ item.item_name }}" required>
+
+    <label>Quantity</label>
+    <input type="number" name="quantity" value="{{ item.quantity }}" required min="0">
+
+    <label>Price (₹)</label>
+    <input type="text" name="price" value="{{ item.price }}">
+
+    <button class="primary" type="submit">Update</button>
+  </form>
+</div>
+{% endblock %}

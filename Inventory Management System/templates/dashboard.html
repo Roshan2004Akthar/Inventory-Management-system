@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+<form method="GET" action="{{ url_for('dashboard') }}">
+    <input type="text" name="search" placeholder="Search items...">
+    <button type="submit" class="btn-small">Search</button>
+</form>
+
+<div class="summary-box">
+    <div class="summary-card">Total Items: {{ total_items }}</div>
+    <div class="summary-card">Total Value: ₹{{ total_value }}</div>
+    <div class="summary-card">Total Stores: {{ store_count }}</div>
+</div>
+
+<h3>Inventory</h3>
+<table>
+    <tr>
+        <th>Item</th>
+        <th>Store</th>
+        <th>Quantity</th>
+        <th>Price</th>
+    </tr>
+    {% for item in inventory %}
+    <tr class="{% if item.quantity < 5 %}low-stock{% endif %}">
+        <td>{{ item.item_name }}</td>
+        <td>{{ item.store_id }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Recent Shipments</h3>
+<table>
+    <tr>
+        <th>Item</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Quantity</th>
+        <th>Date</th>
+    </tr>
+    {% for s in recent_shipments %}
+    <tr>
+        <td>{{ s.item_name }}</td>
+        <td>{{ s.from_store }}</td>
+        <td>{{ s.to_store }}</td>
+        <td>{{ s.quantity }}</td>
+        <td>{{ s.date.strftime('%d-%m-%Y %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- Modern buttons -->
+<p>
+    <a href="{{ url_for('add_item') }}" class="btn">Add Item</a>
+    <a href="{{ url_for('transfer_item') }}" class="btn">Transfer Item</a>
+</p>
+{% endblock %}
